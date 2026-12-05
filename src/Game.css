@@ -1,0 +1,164 @@
+.game-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #9bd8f1;
+  color: white;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.game-container canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.game-container canvas:active { cursor: grabbing; }
+
+.game-topbar {
+  position: absolute; inset: 0 0 auto; height: 82px; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(12, 34, 48, 0.7), transparent);
+  pointer-events: none;
+}
+.game-brand, .game-level, .game-exit { pointer-events: auto; }
+.game-brand { display: flex; align-items: center; gap: 12px; }
+.game-brand-icon {
+  width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px;
+  color: #eaffad; font-size: 25px; background: rgba(26, 80, 66, 0.8);
+  border: 1px solid rgba(220, 255, 192, 0.4);
+}
+.game-title { font-size: 16px; font-weight: 900; letter-spacing: 2px; }
+.game-subtitle { margin-top: 4px; color: #d3f4d0; font-size: 9px; letter-spacing: 2px; }
+.game-level {
+  padding: 11px 18px; border: 1px solid rgba(255,255,255,.3); border-radius: 30px;
+  background: rgba(14,52,67,.45); backdrop-filter: blur(12px); color: #f1ffff;
+  font-size: 10px; font-weight: 800; letter-spacing: 1.5px;
+}
+.level-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #c5ff8d; box-shadow: 0 0 10px #c5ff8d; }
+.game-exit {
+  padding: 11px 16px; color: white; background: rgba(18,43,55,.55);
+  border: 1px solid rgba(255,255,255,.3); border-radius: 10px; font-size: 10px;
+  font-weight: 800; letter-spacing: 1px; cursor: pointer; backdrop-filter: blur(10px); transition: .2s;
+}
+.game-exit:hover { background: rgba(160,56,48,.8); transform: translateY(-2px); }
+
+.game-left-panel {
+  position: absolute; top: 110px; left: 26px; width: 205px; padding: 20px;
+  border-radius: 17px; background: rgba(15,48,48,.68); border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(15px); box-shadow: 0 12px 35px rgba(0,30,30,.15);
+}
+.panel-label { font-size: 9px; font-weight: 800; letter-spacing: 2px; color: #c6e8cf; }
+.player-level { margin-top: 10px; font-size: 27px; font-weight: 900; color: #e6ffb5; }
+.level-progress { height: 5px; margin-top: 12px; background: rgba(255,255,255,.2); border-radius: 20px; overflow: hidden; }
+.level-progress-fill { width: 32%; height: 100%; border-radius: 20px; background: linear-gradient(90deg,#9bdd72,#edff9b); transition: width .35s ease; }
+.level-caption { margin-top: 8px; color: #d5e6d6; font-size: 10px; }
+.panel-divider { height: 1px; margin: 18px 0; background: rgba(255,255,255,.18); }
+.stat-row { display: flex; align-items: center; gap: 12px; }
+.stat-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; background: rgba(115,230,211,.2); color: #a1fff0; font-size: 21px; }
+.stat-number { font-size: 17px; font-weight: 900; }
+.stat-name { margin-top: 4px; color: #c2ded9; font-size: 8px; letter-spacing: 1.2px; }
+
+.game-controls {
+  position: absolute; right: 25px; bottom: 28px; width: 200px; padding: 17px;
+  border-radius: 15px; background: rgba(12,40,48,.78); border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(15px);
+}
+.controls-heading { margin-bottom: 14px; color: #d8f7bd; font-size: 9px; font-weight: 900; letter-spacing: 2px; }
+.control-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; color: #e0eeea; font-size: 10px; }
+.key-group { display: flex; gap: 4px; }
+.key { display: grid; place-items: center; min-width: 23px; height: 25px; padding: 0 5px; border: 1px solid rgba(255,255,255,.25); border-radius: 5px; background: rgba(255,255,255,.13); color: white; font-size: 9px; font-weight: 800; box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.space-key { width: 58px; font-size: 8px; }
+.mouse-key { width: 58px; font-size: 8px; }
+.game-bottom-message {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); padding: 12px 20px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 30px; background: rgba(13,43,50,.62);
+  color: #efffe9; font-size: 11px; white-space: nowrap; backdrop-filter: blur(12px);
+}
+.message-star { margin-right: 8px; color: #eaff9c; }
+.mission-info { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.16); }
+.mission-heading { color: #c8f5a8; font-size: 9px; font-weight: 900; letter-spacing: 1.5px; }
+.mission-description { margin-top: 7px; color: #e2eee5; font-size: 11px; line-height: 1.5; }
+.mission-complete { background: rgba(34,103,55,.9); border-color: rgba(191,255,145,.65); color: #efffe1; box-shadow: 0 0 25px rgba(130,255,130,.25); }
+
+.checkpoint-status {
+  display: flex; align-items: center; gap: 7px; margin-top: 15px; padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.14); color: #d9f4d0; font-size: 8px;
+  font-weight: 800; letter-spacing: .7px; line-height: 1.5;
+}
+.checkpoint-pulse { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #caff70; box-shadow: 0 0 9px #caff70; }
+.reset-progress {
+  width: 100%; margin-top: 12px; padding: 8px 10px; border: 1px solid rgba(255,255,255,.2);
+  border-radius: 7px; background: rgba(255,255,255,.08); color: #d6e9df; cursor: pointer;
+  font-size: 8px; font-weight: 800; letter-spacing: 1px; transition: .2s;
+}
+.reset-progress:hover { background: rgba(170,65,55,.65); border-color: rgba(255,180,160,.5); }
+
+@media (max-width: 700px) {
+  .game-topbar { height: 68px; padding: 0 12px; }
+  .game-level { display: none; }
+  .game-left-panel { top: 82px; left: 10px; width: 155px; padding: 14px; }
+  .player-level { font-size: 22px; }
+  .game-controls { right: 10px; bottom: 12px; width: 175px; padding: 12px; }
+  .game-bottom-message { display: none; }
+  .game-exit { padding: 9px 10px; font-size: 9px; }
+  .checkpoint-status { font-size: 7px; }
+}
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .game-left-panel { top: 92px; padding: 14px; }
+  .panel-divider { margin: 12px 0; }
+  .mission-info { margin-top: 12px; padding-top: 10px; }
+  .game-controls { bottom: 12px; padding: 12px; }
+  .control-row { margin-top: 7px; }
+}
+
+
+/* RPG systems: health, XP, quest dialogue */
+.rpg-stats { margin-top: 15px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.14); }
+.rpg-stat-heading { color: #c8f5a8; font-size: 8px; font-weight: 900; letter-spacing: 1.4px; margin-bottom: 8px; }
+.health-track { height: 8px; border-radius: 20px; background: rgba(0,0,0,.35); overflow: hidden; }
+.health-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg,#e54c59,#ff9b72); transition: width .2s ease; }
+.health-caption, .xp-caption { margin-top: 6px; color: #e6eee3; font-size: 8px; font-weight: 800; letter-spacing: .8px; }
+.xp-caption { color: #ffe69a; }
+.quest-card { margin-top: 13px; padding: 11px; border-radius: 10px; background: rgba(7,26,32,.42); border: 1px solid rgba(255,230,154,.2); }
+.dialogue-text { margin-top: 7px; color: #ffedbd; font-size: 9px; line-height: 1.45; }
+@media (max-width: 700px) { .quest-card { padding: 8px; } .dialogue-text { font-size: 8px; } }
+
+/* Expanded RPG interface */
+.game-left-panel {
+  max-height: calc(100vh - 125px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(203, 241, 176, .35) transparent;
+}
+.gear-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
+.gear-actions button, .equipment-card button, .use-item {
+  border: 1px solid rgba(211, 245, 185, .25); border-radius: 7px; padding: 8px 6px;
+  background: rgba(157, 218, 111, .14); color: #edffd9; font-size: 8px; font-weight: 900;
+  letter-spacing: .7px; cursor: pointer; transition: .2s;
+}
+.gear-actions button:hover, .equipment-card button:hover, .use-item:hover { background: rgba(157, 218, 111, .3); }
+.equipment-card { margin-top: 12px; padding: 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(4,22,27,.32); }
+.equipment-line { margin: 7px 0; color: #f1e6bd; font-size: 9px; }
+.equipment-card button { width: 100%; margin-top: 6px; }
+.equipment-card button:disabled, .use-item:disabled { opacity: .4; cursor: not-allowed; }
+.rpg-window {
+  position: absolute; z-index: 8; top: 105px; right: 245px; width: 270px; padding: 19px;
+  border: 1px solid rgba(220,255,205,.28); border-radius: 15px;
+  background: rgba(8, 30, 37, .94);
+  color: #efffe9; box-shadow: 0 18px 55px rgba(0,0,0,.35); backdrop-filter: blur(18px);
+}
+.rpg-window .mission-heading { margin-bottom: 13px; }
+.window-close { position: absolute; top: 8px; right: 10px; border: 0; background: transparent; color: white; font-size: 22px; cursor: pointer; }
+.inventory-item, .log-entry { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); color: #e5f0e5; font-size: 10px; }
+.inventory-item strong { color: #ffe49a; }
+.use-item { width: 100%; margin-top: 13px; padding: 10px; }
+.log-entry { justify-content: flex-start; line-height: 1.4; }
+.death-overlay { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(7, 12, 20, .72); backdrop-filter: blur(8px); }
+.death-card { width: min(420px, calc(100vw - 36px)); padding: 34px; border: 1px solid rgba(255,130,130,.35); border-radius: 20px; background: linear-gradient(145deg, rgba(37,24,34,.98), rgba(12,24,35,.98)); text-align: center; box-shadow: 0 25px 80px rgba(0,0,0,.5); }
+.death-skull { color: #ff7b83; font-size: 46px; text-shadow: 0 0 24px rgba(255,80,100,.6); }
+.death-title { margin-top: 10px; color: #ffe3e3; font-size: 22px; font-weight: 950; letter-spacing: 3px; }
+.death-card p { color: #d9c9ce; font-size: 12px; line-height: 1.6; }
+.death-meta { margin: 18px 0; color: #ffcf9a; font-size: 9px; font-weight: 900; letter-spacing: 1px; }
+.death-card button { width: 100%; padding: 13px; border: 1px solid rgba(255,180,150,.45); border-radius: 9px; background: linear-gradient(90deg,#a53e50,#d56b56); color: white; font-size: 10px; font-weight: 900; letter-spacing: 1.3px; cursor: pointer; }
+.death-card button:hover { filter: brightness(1.15); transform: translateY(-1px); }
+@media (max-width: 700px) {
+  .rpg-window { top: 82px; right: 10px; width: min(270px, calc(100vw - 20px)); max-height: 55vh; overflow-y: auto; }
+  .gear-actions button, .equipment-card button { font-size: 7px; }
+}
